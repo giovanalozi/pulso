@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso — gastos organizados</title>
+<meta name="description" content="Pulso: ela paga com o iPhone e o app anota tudo sozinho, separa por categoria, avisa quando estoura e mostra quanto economizar para cada meta.">
+<meta name="theme-color" content="#07050c">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tecnológico e confiante, frases curtas, nada de jargão bancário
+   IDEA: o próprio app como vitrine: o anel de luz do Pulso pulsando atrás dos celulares
+   PICTURE: dois iPhones com as telas reais do app sobre um anel neon girando
+   COLOUR and TYPE: preto #07050c, degradê magenta→roxo→azul como único acento; Sora (títulos) + Manrope (texto)
+   LAYOUT: hero dividido, passos em linha, recursos alternando texto e tela, vídeo, instalar, dúvidas */
+:root{color-scheme:dark;--bg:#07050c;--ink:#f4f0ff;--mut:#a39bbd;--line:rgba(255,255,255,.1);--card:rgba(255,255,255,.04);
+  --grad:linear-gradient(120deg,#ff3ea5,#8b5cf6 55%,#4f7cff);--max:1180px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;margin:0;text-wrap:balance}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(5vw,20px)}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12px Sora,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d9c8ff;padding:8px 14px;border-radius:999px;border:1px solid rgba(196,168,255,.3);background:rgba(139,92,246,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.05);transition:transform .2s,box-shadow .2s}
+.btn.p{background:var(--grad);border:0;color:#fff;box-shadow:0 14px 40px -12px rgba(255,62,165,.7)}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:2px solid #c4a8ff;outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(7,5,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:600 22px Sora,sans-serif;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:50%;background:conic-gradient(#ff3ea5,#8b5cf6,#4f7cff,#ff3ea5);-webkit-mask:radial-gradient(closest-side,transparent 55%,#000 60%);mask:radial-gradient(closest-side,transparent 55%,#000 60%);box-shadow:0 0 16px #8b5cf6}
+nav.top{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px;color:var(--mut)}
+nav.top a{text-decoration:none}nav.top a:hover{color:var(--ink)}
+header .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:820px){nav.top{display:none}header .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;padding:clamp(40px,7vw,96px) 0 clamp(50px,7vw,110px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 500px at 80% 10%,rgba(139,92,246,.28),transparent 60%),radial-gradient(600px 500px at 0% 100%,rgba(255,62,165,.16),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-weight:300;font-size:clamp(40px,6vw,72px);line-height:1.03;letter-spacing:-.025em;margin:22px 0 22px}
+.hero h1 b{font-weight:600}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#c8c0de;max-width:32em;margin:0 0 30px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.ticks{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;color:var(--mut);font-size:14px;font-weight:600}
+.ticks span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3ea5;box-shadow:0 0 10px #ff3ea5;margin-right:9px;vertical-align:2px}
+.stage{position:relative;height:clamp(460px,52vw,640px)}
+.ring{position:absolute;left:50%;top:50%;width:min(560px,92%);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:conic-gradient(from 0deg,#ff3ea5,#8b5cf6,#4f7cff,#ff3ea5);-webkit-mask:radial-gradient(closest-side,transparent 62%,#000 67%,#000 78%,transparent 85%);mask:radial-gradient(closest-side,transparent 62%,#000 67%,#000 78%,transparent 85%);
+  filter:blur(6px);animation:spin 22s linear infinite}
+.ring.b{filter:blur(46px);opacity:.75}
+@keyframes spin{to{rotate:360deg}}
+.ph{position:absolute;width:clamp(200px,20vw,268px);aspect-ratio:390/844;border-radius:42px;padding:9px;background:linear-gradient(145deg,#2c2738,#0b0911 40%,#1e1929);box-shadow:0 0 0 1px #3c3550,0 40px 80px -20px rgba(0,0,0,.9)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:34px}
+.ph::after{content:"";position:absolute;left:50%;top:18px;width:30%;height:22px;translate:-50% 0;border-radius:14px;background:#000}
+.ph.a{left:8%;top:4%;z-index:2}
+.ph.b{right:6%;top:14%;rotate:6deg;opacity:.95}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:520px;max-width:520px;margin:0 auto;width:100%}}
+
+/* seções */
+section.band{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
+.head{max-width:760px;margin-bottom:clamp(34px,5vw,56px)}
+.head h2{font-size:clamp(32px,4.4vw,52px);line-height:1.06;letter-spacing:-.02em;margin-top:18px}
+.head p{color:var(--mut);font-size:18px;margin:16px 0 0}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.step{position:relative;padding:28px;border-radius:26px;background:var(--card);border:1px solid var(--line)}
+.step .n{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--grad);font:700 22px Sora,sans-serif;box-shadow:0 10px 30px -10px rgba(255,62,165,.7)}
+.step h3{font-size:22px;margin:22px 0 8px}
+.step p{margin:0;color:var(--mut)}
+.step+.step::before{content:"";position:absolute;left:-19px;top:54px;width:20px;height:2px;background:linear-gradient(90deg,#ff3ea5,#8b5cf6)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.step+.step::before{left:54px;top:-19px;width:2px;height:20px}}
+
+/* recursos */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;padding:clamp(26px,4vw,48px) 0}
+.feat:nth-child(even) .shot{order:2}
+.shot{position:relative;display:grid;place-items:center;padding:30px 0}
+.shot::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,246,.4),transparent);filter:blur(10px)}
+.shot .ph{position:relative;left:auto;top:auto;rotate:0deg;width:clamp(230px,24vw,290px)}
+.feat h3{font-size:clamp(28px,3.2vw,40px);line-height:1.1;letter-spacing:-.015em}
+.feat p{color:var(--mut);font-size:18px;margin:14px 0 18px}
+.feat ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.feat li{display:flex;gap:12px;align-items:flex-start}
+.feat li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--grad);-webkit-mask:radial-gradient(circle,#000 35%,transparent 38%,transparent 60%,#000 63%);mask:radial-gradient(circle,#000 35%,transparent 38%,transparent 60%,#000 63%)}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .shot{order:0}}
+.extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.ex{padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.ex b{display:block;font:600 17px Sora,sans-serif;margin-bottom:6px}.ex span{color:var(--mut);font-size:15px}
+@media(max-width:900px){.extras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.extras{grid-template-columns:minmax(0,1fr)}}
+
+/* vídeo */
+.vid{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 100px -30px rgba(139,92,246,.6);background:#000}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+
+/* instalar */
+.inst{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center;padding:clamp(30px,5vw,56px);border-radius:32px;
+  background:linear-gradient(#0f0a18,#0f0a18) padding-box,var(--grad) border-box;border:1px solid transparent;position:relative;overflow:hidden}
+.inst::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,62,165,.3),transparent)}
+.inst ol{margin:22px 0 28px;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+.inst li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.inst li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 14px Sora,sans-serif;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.inst .note{color:var(--mut);font-size:14px;margin-top:16px}
+.qr{position:relative;z-index:1;display:grid;place-items:center}
+@media(max-width:820px){.inst{grid-template-columns:minmax(0,1fr)}}
+
+/* dúvidas */
+.faq{display:grid;gap:12px;max-width:860px}
+details{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:0 22px}
+summary{cursor:pointer;list-style:none;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 18px Sora,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 28px Sora;color:#c4a8ff;transition:rotate .2s}
+details[open] summary::after{rotate:45deg}
+details p{margin:0 0 20px;color:var(--mut)}
+
+footer{border-top:1px solid var(--line);padding:36px 0 50px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><i></i>Pulso</a>
+  <nav class="top"><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#video">Vídeo</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn p" href="app/index.html">Abrir o Pulso</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Para o cartão de crédito Nubank</span>
+    <h1>Os gastos do mês, <b class="g">organizados sozinhos.</b></h1>
+    <p class="lead">Ela paga com o iPhone e o Pulso anota tudo: separa por categoria, avisa quando passa do limite e mostra quanto economizar para conquistar cada meta.</p>
+    <div class="ctas"><a class="btn p" href="app/index.html">Abrir o Pulso</a><a class="btn" href="#video">▶&nbsp; Ver em 2 minutos</a></div>
+    <div class="ticks"><span>Sem anotar nada</span><span>Sem senha do banco</span><span>Feito para iPhone</span></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="ring b"></div><div class="ring"></div>
+    <div class="ph a"><img src="img/home.jpg" alt=""></div>
+    <div class="ph b"><img src="img/categorias.jpg" alt=""></div>
+  </div>
+</div></section>
+
+<section class="band" id="como"><div class="wrap">
+  <div class="head"><span class="eyebrow">Como funciona</span><h2>Passou o iPhone, <span class="g">já está no app.</span></h2><p>A configuração é feita uma vez só. Depois disso, cada compra no Apple Pay entra sozinha.</p></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Paga com Apple Pay</h3><p>Ela encosta o iPhone na maquininha, como já faz hoje, com o Nubank na Carteira.</p></div>
+    <div class="step"><div class="n">2</div><h3>O iPhone avisa</h3><p>Uma automação do app Atalhos manda a loja e o valor para uma planilha do Google, na conta dela.</p></div>
+    <div class="step"><div class="n">3</div><h3>O Pulso organiza</h3><p>A compra cai na categoria certa, o gráfico do mês sobe e os limites se atualizam.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="recursos"><div class="wrap">
+  <div class="head"><span class="eyebrow">Recursos</span><h2>Tudo o que ela precisa <span class="g">para fechar o mês no azul.</span></h2></div>
+  <div class="feats">
+    <div class="feat">
+      <div class="shot"><div class="ph"><img src="img/categorias.jpg" alt="Tela de categorias do Pulso com o card de Farmácia marcado como estourou"></div></div>
+      <div><h3>Categorias e limites</h3><p>Mercado, farmácia, combustível, comer fora… cada compra vai para a sua categoria pelo nome da loja.</p>
+        <ul><li>Limite por mês em cada categoria</li><li>Aviso "Estourou" quando passa do combinado</li><li>Aprende quando ela corrige uma categoria</li></ul></div>
+    </div>
+    <div class="feat">
+      <div class="shot"><div class="ph"><img src="img/metas.jpg" alt="Tela de metas com a caixinha Bolsa nova em 50%"></div></div>
+      <div><h3>Metas e caixinhas</h3><p>Uma bolsa, uma viagem, uma reserva. Ela cria a meta e vai guardando, e o anel mostra quanto falta.</p>
+        <ul><li>Plano de economia por categoria</li><li>"Gastando 35% menos no mercado, chega lá em 4 meses"</li><li>Sugestões com outras categorias</li></ul></div>
+    </div>
+    <div class="feat">
+      <div class="shot"><div class="ph"><img src="img/fechamento.jpg" alt="Fechamento de novembro com total, compras e tabela por categoria"></div></div>
+      <div><h3>Fechamento do mês</h3><p>Todo começo de mês, o resumo do mês anterior fica pronto, com comparação e todas as compras.</p>
+        <ul><li>Total, maior compra e loja mais frequente</li><li>Tabela por categoria com a variação do mês</li><li>Planilha para baixar no Excel</li></ul></div>
+    </div>
+    <div class="feat">
+      <div class="shot"><div class="ph"><img src="img/compra.jpg" alt="Tela de registrar compra com valor, loja e categoria preenchidos"></div></div>
+      <div><h3>Pagou com o cartão físico?</h3><p>Sem problema: ela toca no + e digita em segundos, ou cola o aviso do banco. O app lê o valor e a loja sozinho.</p>
+        <ul><li>Categoria sugerida automaticamente</li><li>Editar ou apagar com um toque</li></ul></div>
+    </div>
+  </div>
+  <div class="extras">
+    <div class="ex"><b>Ritmo do mês</b><span>Gráfico do gasto acumulado comparado ao mês anterior.</span></div>
+    <div class="ex"><b>Backup na planilha</b><span>Trocou de celular? É só conectar de novo.</span></div>
+    <div class="ex"><b>Funciona sem internet</b><span>Abre e registra mesmo offline.</span></div>
+    <div class="ex"><b>Só o cartão dela</b><span>Compras de outros cartões ficam de fora.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="video"><div class="wrap">
+  <div class="head"><span class="eyebrow">Veja funcionando</span><h2>Do Apple Pay à planilha <span class="g">em 2 minutos.</span></h2></div>
+  <div class="vid"><video controls preload="metadata" playsinline poster="video/poster.jpg"><source src="video/pulso-demo.mp4" type="video/mp4">Seu navegador não reproduz este vídeo.</video></div>
+</div></section>
+
+<section class="band" id="instalar"><div class="wrap">
+  <div class="inst">
+    <div style="position:relative;z-index:1">
+      <span class="eyebrow">Instalar no iPhone</span>
+      <h2 style="font-size:clamp(30px,3.8vw,46px);line-height:1.08;margin-top:18px">Fica na tela inicial, <span class="g">como um app.</span></h2>
+      <ol><li><span>Abra o Pulso no <b>Safari</b> do iPhone.</span></li><li><span>Toque em <b>Compartilhar</b> (o quadrado com a seta).</span></li><li><span>Escolha <b>Adicionar à Tela de Início</b> e confirme.</span></li></ol>
+      <a class="btn p" href="app/index.html">Abrir o Pulso</a>
+      <p class="note">Sem baixar nada da App Store. O ícone do anel aparece junto dos outros apps e abre em tela cheia.</p>
+    </div>
+    <div class="qr"><div class="ph" style="position:relative;left:auto;top:auto;rotate:-4deg"><img src="img/home.jpg" alt=""></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="duvidas"><div class="wrap">
+  <div class="head"><span class="eyebrow">Dúvidas</span><h2>Perguntas <span class="g">frequentes</span></h2></div>
+  <div class="faq">
+    <details><summary>Precisa dar a senha do banco?</summary><p>Não. O Pulso não se conecta ao Nubank. Quem avisa cada compra é o próprio iPhone, pela automação do app Atalhos, com a loja e o valor.</p></details>
+    <details><summary>Onde ficam os dados?</summary><p>No celular dela e numa planilha do Google na conta dela. O Pulso não tem um servidor próprio guardando as compras.</p></details>
+    <details><summary>E se ela pagar com o cartão físico?</summary><p>O registro automático funciona com o Apple Pay. Para compras com o cartão físico, ela toca no + e registra em segundos.</p></details>
+    <details><summary>Funciona no Android?</summary><p>O app abre em qualquer celular pelo navegador. O registro automático pelo Apple Pay é exclusivo do iPhone.</p></details>
+    <details><summary>Como é feita a configuração?</summary><p>Uma vez só: cria a planilha do Google, conecta no Pulso e cria a automação "Transação" no app Atalhos. Leva cerca de 15 minutos e tem um passo a passo completo.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><a class="logo" href="#" style="font-size:18px"><i></i>Pulso</a><span>Os gastos do mês, organizados sozinhos.</span></div></footer>
+</body>
+</html>
